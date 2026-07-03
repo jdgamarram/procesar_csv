@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module src.logica.procesador</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="src.html" class="white">src</a>.<a href="src.logica.html" class="white">logica</a>.procesador</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:d%3A%5C98_iw%5C20260620%5Cprorcesar_csv%5Csrc%5Clogica%5Cprocesador.py">d:\98_iw\20260620\prorcesar_csv\src\logica\procesador.py</a></td></tr></table>
+    <p><span class="code">Módulo&nbsp;para&nbsp;procesamiento&nbsp;y&nbsp;análisis&nbsp;de&nbsp;archivos&nbsp;CSV.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="pandas.html">pandas</a><br>
+</td><td class="multicolumn"><a href="statistics.html">statistics</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-analizar_csv"><strong>analizar_csv</strong></a>(
+    ruta: str | Path,
+    estrategia_nulos: DropStrategy = 'drop',
+    valor_imputacion: Optional[float] = None
+) -&gt; pd.DataFrame</dt><dd><span class="code">Lee&nbsp;y&nbsp;analiza&nbsp;un&nbsp;archivo&nbsp;CSV&nbsp;con&nbsp;estadísticas&nbsp;descriptivas.<br>
+&nbsp;<br>
+Detecta&nbsp;automáticamente&nbsp;el&nbsp;delimitador,&nbsp;calcula&nbsp;media,&nbsp;mediana,<br>
+desviación&nbsp;estándar&nbsp;y&nbsp;percentiles&nbsp;(25,&nbsp;50,&nbsp;75)&nbsp;para&nbsp;columnas&nbsp;numéricas,<br>
+y&nbsp;maneja&nbsp;valores&nbsp;nulos&nbsp;según&nbsp;la&nbsp;estrategia&nbsp;indicada.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ruta:&nbsp;Ruta&nbsp;al&nbsp;archivo&nbsp;CSV.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;estrategia_nulos:&nbsp;Estrategia&nbsp;para&nbsp;valores&nbsp;nulos.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"drop":&nbsp;elimina&nbsp;filas&nbsp;con&nbsp;nulos.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"impute":&nbsp;reemplaza&nbsp;nulos&nbsp;con&nbsp;un&nbsp;valor&nbsp;(requiere&nbsp;valor_imputacion).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;valor_imputacion:&nbsp;Valor&nbsp;usado&nbsp;para&nbsp;imputación&nbsp;cuando<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;estrategia_nulos&nbsp;es&nbsp;"impute".<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;DataFrame&nbsp;con&nbsp;las&nbsp;columnas&nbsp;numéricas&nbsp;y&nbsp;fila&nbsp;adicional<br>
+&nbsp;&nbsp;&nbsp;&nbsp;con&nbsp;las&nbsp;estadísticas&nbsp;calculadas.<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FileNotFoundError:&nbsp;Si&nbsp;el&nbsp;archivo&nbsp;no&nbsp;existe.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pd.errors.EmptyDataError:&nbsp;Si&nbsp;el&nbsp;archivo&nbsp;está&nbsp;vacío.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ValueError:&nbsp;Si&nbsp;la&nbsp;estrategia&nbsp;es&nbsp;"impute"&nbsp;y&nbsp;no&nbsp;se&nbsp;proporciona<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;valor_imputacion.</span></dd></dl>
+ <dl><dt><a name="-detectar_delimitador"><strong>detectar_delimitador</strong></a>(ruta: Path, num_lineas: int = 5) -&gt; str</dt><dd><span class="code">Detecta&nbsp;el&nbsp;delimitador&nbsp;de&nbsp;un&nbsp;archivo&nbsp;CSV.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ruta:&nbsp;Ruta&nbsp;al&nbsp;archivo&nbsp;CSV.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;num_lineas:&nbsp;Número&nbsp;de&nbsp;líneas&nbsp;a&nbsp;muestrear.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;El&nbsp;delimitador&nbsp;detectado&nbsp;(',',&nbsp;';'&nbsp;o&nbsp;'\t').<br>
+&nbsp;<br>
+Raises:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FileNotFoundError:&nbsp;Si&nbsp;el&nbsp;archivo&nbsp;no&nbsp;existe.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;pd.errors.EmptyDataError:&nbsp;Si&nbsp;el&nbsp;archivo&nbsp;está&nbsp;vacío.</span></dd></dl>
+ <dl><dt><a name="-main"><strong>main</strong></a>(argv: list[str] | None = None) -&gt; None</dt><dd><span class="code">Punto&nbsp;de&nbsp;entrada&nbsp;desde&nbsp;línea&nbsp;de&nbsp;comandos.<br>
+&nbsp;<br>
+Parsea&nbsp;argumentos&nbsp;y&nbsp;delega&nbsp;en&nbsp;:func:`analizar_csv`.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;argv:&nbsp;Lista&nbsp;de&nbsp;argumentos&nbsp;(sin&nbsp;el&nbsp;nombre&nbsp;del&nbsp;script).<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Si&nbsp;es&nbsp;``None``,&nbsp;se&nbsp;usa&nbsp;``sys.argv[1:]``.<br>
+&nbsp;<br>
+Uso:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;-m&nbsp;src.logica.procesador&nbsp;&lt;ruta_csv&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;python&nbsp;-m&nbsp;src.logica.procesador&nbsp;&lt;ruta_csv&gt;&nbsp;impute&nbsp;0</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>DropStrategy</strong> = typing.Literal['drop', 'impute']<br>
+<strong>Literal</strong> = typing.Literal<br>
+<strong>Optional</strong> = typing.Optional</td></tr></table>
+</body></html>
